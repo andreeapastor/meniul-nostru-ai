@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b3d"><title>Meniul Nostru AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="topline"><span class="logo">✳ MENIUL NOSTRU</span><span class="couple">♡ pentru 2 persoane</span></div>
+  <div class="hero-copy"><span class="eyebrow">PLANIFICARE CU GRIJĂ, GĂTIT CU DRAG</span><h1>Ce punem<br><em>astăzi pe masă?</em></h1><p>Tu ne spui ce ai în frigider. AI vine cu inspirația.</p></div>
+  <div class="hero-stats"><div><strong id="pantryCount">0</strong><span>ingrediente acasă</span></div><div><strong id="recipeCount">—</strong><span>rețete create</span></div><div><strong>2</strong><span>porții / rețetă</span></div></div>
+</header>
+<main>
+  <nav class="tabs" aria-label="Navigare">
+    <button class="tab active" data-tab="pantry">🥬 Ingredientele mele</button><button class="tab" data-tab="recipes">✦ Rețete AI</button><button class="tab" data-tab="week">▦ Meniu săptămânal</button><button class="tab" data-tab="saved">♡ Favorite</button>
+  </nav>
+  <section id="pantry" class="panel active">
+    <div class="section-head"><div><span class="eyebrow dark">INVENTARUL BUCĂTĂRIEI</span><h2>Ce avem acasă?</h2><p>Adaugă ingredientele din frigider, congelator și cămară.</p></div><span class="round-icon">🥑</span></div>
+    <form id="ingredientForm" class="add-row"><input id="ingredientInput" placeholder="Ex: ouă, cartofi, roșii..." autocomplete="off"><button class="primary" type="submit">＋ Adaugă</button></form>
+    <div id="ingredientChips" class="chips empty-note">Lista ta este goală. Adaugă primul ingredient.</div>
+    <div class="subsection"><div><h3>Preferințe culinare</h3><p>AI va ține cont de ele când propune rețete.</p></div></div>
+    <div class="preferences">
+      <label>Stil alimentar<select id="diet"><option value="Fără restricții">Fără restricții</option><option>Vegetarian</option><option>Vegan</option><option>Pescetarian</option><option>Fără gluten</option><option>Fără lactate</option></select></label>
+      <label>Timp maxim<select id="time"><option value="Fără limită">Fără limită</option><option value="15 minute">15 minute</option><option value="30 minute">30 minute</option><option value="45 minute">45 minute</option></select></label>
+      <label>Buget<select id="budget"><option value="Echilibrat">Echilibrat</option><option value="Economic">Economic</option><option value="Flexibil">Flexibil</option></select></label>
+      <label>Ingrediente excluse<input id="excluded" placeholder="Ex: ciuperci, măsline"></label>
+      <label class="wide">Alte preferințe<input id="notes" placeholder="Ex: mâncare românească, mai multe legume, fără prăjeli..."></label>
+    </div>
+    <div class="tip">💡 <span>Ingredientele sunt salvate local în browserul acestui dispozitiv.</span></div>
+  </section>
+  <section id="recipes" class="panel">
+    <div class="section-head"><div><span class="eyebrow dark">INSPIRAȚIE PERSONALIZATĂ</span><h2>Rețete create de AI</h2><p>Rețete noi, adaptate ingredientelor tale.</p></div><span class="round-icon">🍲</span></div>
+    <div class="generate-card"><div><strong>Hai să gătim ceva bun.</strong><p>Alege dacă folosim doar ce ai deja sau putem completa cu câteva ingrediente.</p></div>
+      <label class="checkline"><input type="radio" name="policy" value="allow" checked> Pot adăuga ingrediente lipsă</label><label class="checkline"><input type="radio" name="policy" value="strict"> Doar ce am acasă (+ sare, piper, apă)</label>
+      <button id="generateRecipes" class="primary full">✦ Generează rețete cu AI</button>
+    </div>
+    <div id="recipeResults" class="results"><div class="placeholder"><span>✧</span><h3>Următoarea idee delicioasă începe aici</h3><p>Adaugă ingredientele tale și apasă „Generează rețete cu AI”.</p></div></div>
+  </section>
+  <section id="week" class="panel">
+    <div class="section-head"><div><span class="eyebrow dark">7 ZILE, MAI PUȚIN STRES</span><h2>Meniul săptămânii</h2><p>Trei mese pe zi, cu porții pentru doi.</p></div><span class="round-icon">🗓️</span></div>
+    <div class="generate-card"><strong>Lasă AI să organizeze săptămâna.</strong><p>Va prioritiza ce ai deja și va calcula lista ingredientelor care lipsesc.</p><button id="generateWeek" class="primary full">✦ Creează meniul săptămânal</button></div>
+    <div id="weekResults" class="results"></div>
+    <div id="shopping" class="shopping hidden"><div class="section-head compact"><div><span class="eyebrow dark">DE LUAT DIN MAGAZIN</span><h2>Lista de cumpărături</h2></div><button id="copyShopping" class="secondary">Copiază</button></div><div id="shoppingItems"></div></div>
+  </section>
+  <section id="saved" class="panel">
+    <div class="section-head"><div><span class="eyebrow dark">COLECȚIA VOASTRĂ</span><h2>Rețete favorite</h2><p>Păstrează aproape preparatele care v-au plăcut.</p></div><span class="round-icon">♡</span></div><div id="savedResults" class="results"></div>
+  </section>
+  <footer><span>✳ MENIUL NOSTRU AI</span><p>Gândit pentru doi. Creat cu poftă.</p><small>Rețetele sunt sugestii generate de AI. Verifică ingredientele, alergenii și prepararea în siguranță.</small></footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
